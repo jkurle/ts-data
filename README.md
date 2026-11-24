@@ -83,9 +83,28 @@ International licence (CC BY 4.0). This curated file is redistributed under
 CC BY 4.0, with attribution to DWD and with the transformations described
 above.
 
+### Egyptian exports
+
+Source dataset: World Bank, World Development Indicators, *Exports of goods
+and services (% of GDP)*, indicator `NE.EXP.GNFS.ZS`, accessed 24 November
+2026 (last updated by the source on 11 November 2026):
+
+<https://data.worldbank.org/indicator/NE.EXP.GNFS.ZS?locations=EG>
+
+The retrieved series is Egypt (`EGY`), annual, 1960–2025. The curated file
+`exports_egy.rds` retains the year and the value, removes missing
+observations, and converts the year to an R `Date` representing 1 January of
+that year.
+
+The World Bank lists this indicator under the Creative Commons Attribution 4.0
+International licence (CC BY 4.0). This curated file is redistributed under
+CC BY 4.0, with attribution to the World Bank and with the transformations
+described above.
+
 ## Attribution
 
 When using these files, please retain the relevant source attribution and
 licence information above. Eurostat’s recommended citation for a customised
 dataset is the dataset datacode link and access date. The DWD dataset should be
-cited by its title, version where available, and access date.
+cited by its title, version where available, and access date. The World Bank
+dataset should be cited by its title, indicator code, and access date.

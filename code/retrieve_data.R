@@ -1,7 +1,9 @@
 # install.packages("eurostat")
 # install.packages("tidyverse")
+# install.packages("worldbank")
 library(eurostat)
 library(tidyverse)
+library(worldbank)
 
 # download GDP data
 gdp <- get_eurostat(
@@ -70,12 +72,26 @@ temp <- read_delim(
   rename(temperature = Deutschland) |> 
   select(year, temperature)
 
+# download Egyptian exports of goods and services (% of GDP) from the World Bank
+exports_egy <- wb_data(
+  indicator = "NE.EXP.GNFS.ZS",
+  country = "EG"
+) |>
+  as_tibble() |>
+  select(date, value) |>
+  drop_na() |>
+  arrange(date) |>
+  mutate(year = as.Date(paste0(date, "-01-01"))) |>
+  rename(exports = value) |>
+  select(year, exports)
+
 # save data
 saveRDS(gdp, file = "./data/gdp.rds")
 saveRDS(gdp_clv, file = "./data/gdp_clv.rds")
 saveRDS(cons_clv, file = "./data/cons_clv.rds")
 saveRDS(hicp, file = "./data/hicp.rds")
 saveRDS(temp, file = "./data/temp.rds")
+saveRDS(exports_egy, file = "./data/exports_egy.rds")
 
 
 
