@@ -45,6 +45,42 @@ cons_clv <- get_eurostat(
   rename(cons_clv = values) |> 
   drop_na()
 
+cons_deflator <- get_eurostat(
+  id = "namq_10_gdp",
+  filters = list(
+    unit = "PD10_EUR",
+    geo = "DE",
+    na_item = "P31_S14_S15",
+    s_adj = "SCA"
+  )
+) |> 
+  select(time, values) |> 
+  rename(cons_deflator = values) |> 
+  drop_na()
+
+income <- get_eurostat(
+  id = "nasq_10_nf_tr",
+  filters = list(
+    unit = "CP_MEUR",
+    geo = "DE",
+    s_adj = "SCA",
+    na_item = "B6G",
+    direct = "RECV",
+    sector = "S14_S15"
+  )
+) |> 
+  select(time, values) |> 
+  rename(income = values) |> 
+  drop_na()
+
+income_real <- inner_join(
+  x = cons_deflator,
+  y = income,
+  by = "time"
+) |> 
+  mutate(income_real = income / cons_deflator * 100) |> 
+  select(time, income_real)
+
 # download hicp
 hicp <- get_eurostat(
   id = "prc_hicp_minr",
@@ -89,6 +125,7 @@ exports_egy <- wb_data(
 saveRDS(gdp, file = "./data/gdp.rds")
 saveRDS(gdp_clv, file = "./data/gdp_clv.rds")
 saveRDS(cons_clv, file = "./data/cons_clv.rds")
+saveRDS(income_real, file = "./data/income_real.rds")
 saveRDS(hicp, file = "./data/hicp.rds")
 saveRDS(temp, file = "./data/temp.rds")
 saveRDS(exports_egy, file = "./data/exports_egy.rds")

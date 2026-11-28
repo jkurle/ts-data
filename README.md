@@ -6,7 +6,8 @@ econometrics course. The files are derived from the sources documented below.
 The data have been downloaded, filtered, reformatted, and saved as `.rds`
 files by the course author. The transformations include selecting Germany and
 the relevant variables (for GDP, two units and seasonal adjustments), removing
-missing observations, and converting the
+missing observations, deflating household disposable income with the
+consumption deflator, and converting the
 DWD temperature file into a two-column time-series dataset. These files are
 not the original source files and should be cited together with their original
 sources.
@@ -39,6 +40,37 @@ non-commercial purposes provided that the source is acknowledged. Eurostat’s
 reuse policy also requires modifications to the data to be stated clearly.
 These curated files are therefore redistributed under the applicable Eurostat /
 European Commission reuse policy, with the transformations described above.
+
+### German real household disposable income
+
+`income_real.rds` (accessed 28 November 2026) is a derived series: real gross
+disposable income of households and non-profit institutions serving
+households in Germany, quarterly from 1999Q1, in million euro at 2010 prices.
+It is computed from two Eurostat series, both for Germany (`DE`) and
+seasonally and calendar adjusted (`SCA`):
+
+- Nominal income: Eurostat, `nasq_10_nf_tr`, gross disposable income (`B6G`)
+  of households and non-profit institutions serving households (`S14_S15`),
+  current prices in million euro (`CP_MEUR`), received (`RECV`):
+
+  <https://ec.europa.eu/eurostat/databrowser/view/nasq_10_nf_tr/>
+
+- Consumption deflator: Eurostat, `namq_10_gdp`, final consumption expenditure
+  of households and non-profit institutions serving households
+  (`P31_S14_S15`), implicit price deflator with 2010 = 100 (`PD10_EUR`):
+
+  <https://ec.europa.eu/eurostat/databrowser/view/namq_10_gdp/>
+
+The transformation is
+
+    income_real = 100 * nominal income / consumption deflator
+
+for the quarters in which both series are available. The result is in the
+same unit as real private consumption in `cons_clv.rds`. The two source series
+themselves are not stored in this repository.
+
+The Eurostat reuse policy described above applies; the deflating is a
+modification of the source data.
 
 ### Harmonised consumer prices
 
