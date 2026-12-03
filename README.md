@@ -5,7 +5,8 @@ econometrics course. The files are derived from the sources documented below.
 
 The data have been downloaded, filtered, reformatted, and saved as `.rds`
 files by the course author. The transformations include selecting Germany and
-the relevant variables (for GDP, two units and seasonal adjustments), removing
+the relevant variables (for GDP, two units and seasonal adjustments, and the
+implicit price deflator), removing
 missing observations, deflating household disposable income with the
 consumption deflator, and converting the
 DWD temperature file into a two-column time-series dataset. These files are
@@ -21,7 +22,7 @@ expenditure and income)*:
 
 <https://ec.europa.eu/eurostat/databrowser/view/namq_10_gdp/>
 
-Three series are retrieved for Germany (`DE`):
+Four series are retrieved for Germany (`DE`):
 
 - `gdp.rds` (accessed 16 September 2026): gross domestic product (`B1GQ`),
   current prices in million euro (`CP_MEUR`), seasonally and calendar
@@ -30,6 +31,10 @@ Three series are retrieved for Germany (`DE`):
   chain-linked volumes, reference year 2010, in million euro (`CLV10_MEUR`),
   seasonally and calendar adjusted (`SCA`). This is real GDP, i.e. adjusted
   for price changes.
+- `gdp_deflator.rds` (accessed 3 December 2026): gross domestic product
+  (`B1GQ`), implicit price deflator with 2010 = 100 (`PD10_EUR`), seasonally
+  and calendar adjusted (`SCA`). This is the price index that links nominal
+  and real GDP.
 - `cons_clv.rds` (accessed 1 November 2026): final consumption expenditure of
   households and non-profit institutions serving households (`P31_S14_S15`),
   chain-linked volumes, reference year 2010, in million euro (`CLV10_MEUR`),

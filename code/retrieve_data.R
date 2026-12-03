@@ -29,7 +29,20 @@ gdp_clv <- get_eurostat(
   )
 ) |> 
   select(time, values) |> 
-  rename(gdp_clv = values) |> 
+  rename(gdp_clv = values) |>
+  drop_na()
+
+gdp_deflator <- get_eurostat(
+  id = "namq_10_gdp",
+  filters = list(
+    unit = "PD10_EUR",
+    geo = "DE",
+    na_item = "B1GQ",
+    s_adj = "SCA"
+  )
+) |>
+  select(time, values) |>
+  rename(gdp_deflator = values) |>
   drop_na()
 
 cons_clv <- get_eurostat(
@@ -124,6 +137,7 @@ exports_egy <- wb_data(
 # save data
 saveRDS(gdp, file = "./data/gdp.rds")
 saveRDS(gdp_clv, file = "./data/gdp_clv.rds")
+saveRDS(gdp_deflator, file = "./data/gdp_deflator.rds")
 saveRDS(cons_clv, file = "./data/cons_clv.rds")
 saveRDS(income_real, file = "./data/income_real.rds")
 saveRDS(hicp, file = "./data/hicp.rds")
