@@ -104,8 +104,27 @@ hicp <- get_eurostat(
   )
 ) |> 
   select(time, values) |> 
-  rename(hicp = values) |> 
+  rename(hicp = values) |>
   drop_na()
+
+# download monthly unemployment rate and average within quarters
+unemp <- get_eurostat(
+  id = "une_rt_m",
+  filters = list(
+    unit = "PC_ACT",
+    geo = "DE",
+    s_adj = "SA",
+    sex = "T",
+    age = "TOTAL"
+  )
+) |>
+  select(time, values) |>
+  rename(unemp = values) |>
+  drop_na() |>
+  mutate(time = floor_date(time, unit = "quarter")) |>
+  group_by(time) |>
+  filter(n() == 3) |>
+  summarise(unemp = mean(unemp))
 
 # donwload temperature data
 link <- "https://opendata.dwd.de/climate_environment/CDC/regional_averages_DE/annual/air_temperature_mean/regional_averages_tm_year.txt"
@@ -141,6 +160,7 @@ saveRDS(gdp_deflator, file = "./data/gdp_deflator.rds")
 saveRDS(cons_clv, file = "./data/cons_clv.rds")
 saveRDS(income_real, file = "./data/income_real.rds")
 saveRDS(hicp, file = "./data/hicp.rds")
+saveRDS(unemp, file = "./data/unemp.rds")
 saveRDS(temp, file = "./data/temp.rds")
 saveRDS(exports_egy, file = "./data/exports_egy.rds")
 

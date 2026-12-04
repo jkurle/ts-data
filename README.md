@@ -8,7 +8,8 @@ files by the course author. The transformations include selecting Germany and
 the relevant variables (for GDP, two units and seasonal adjustments, and the
 implicit price deflator), removing
 missing observations, deflating household disposable income with the
-consumption deflator, and converting the
+consumption deflator, averaging the monthly unemployment rate within
+quarters, and converting the
 DWD temperature file into a two-column time-series dataset. These files are
 not the original source files and should be cited together with their original
 sources.
@@ -97,6 +98,24 @@ transformations described above.
 This is the current monthly HICP dataset using the ECOICOP version 2
 classification. Eurostat introduced ECOICOP version 2 in 2026 and provides
 the complete time series under this new classification.
+
+### German unemployment rate
+
+Source dataset: Eurostat, `une_rt_m`, monthly unemployment by sex and age,
+accessed 3 December 2026:
+
+<https://ec.europa.eu/eurostat/databrowser/view/une_rt_m/>
+
+The retrieved series is Germany (`DE`), unemployment rate in percent of the
+population in the labour force (`PC_ACT`), both sexes (`T`), all ages
+(`TOTAL`), seasonally adjusted (`SA`), monthly from January 1991.
+
+The curated file `unemp.rds` contains quarterly averages of the monthly rate,
+from 1991Q1. The date is the first day of the quarter. Quarters with fewer
+than three monthly observations are dropped.
+
+The Eurostat reuse policy described above applies; the averaging is a
+modification of the source data.
 
 ### German annual temperature
 
