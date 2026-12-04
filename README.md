@@ -9,7 +9,8 @@ the relevant variables (for GDP, two units and seasonal adjustments, and the
 implicit price deflator), removing
 missing observations, deflating household disposable income with the
 consumption deflator, averaging the monthly unemployment rate within
-quarters, and converting the
+quarters, bundling GDP growth and the change of the unemployment rate into
+one time series object, and converting the
 DWD temperature file into a two-column time-series dataset. These files are
 not the original source files and should be cited together with their original
 sources.
@@ -116,6 +117,21 @@ than three monthly observations are dropped.
 
 The Eurostat reuse policy described above applies; the averaging is a
 modification of the source data.
+
+### German GDP growth and unemployment (bundled)
+
+`var_gdp_unemp.rds` is a derived dataset, built by `code/bundle_data.R` from
+`gdp_clv.rds` and `unemp.rds`, which are documented above. It is a quarterly
+R time series object (`ts`) from 1991Q2 to 2019Q4 with two columns:
+
+- `growth`: quarterly growth rate of real GDP in percent, computed as
+  100 times the first difference of the logarithm of `gdp_clv`.
+- `dunemp`: quarterly change of the unemployment rate in percentage points,
+  computed as the first difference of `unemp`.
+
+The Eurostat reuse policy described above applies; the growth rate, the
+difference and the selection of the sample are modifications of the source
+data.
 
 ### German annual temperature
 
