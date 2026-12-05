@@ -10,7 +10,8 @@ implicit price deflator), removing
 missing observations, deflating household disposable income with the
 consumption deflator, averaging the monthly unemployment rate within
 quarters, bundling GDP growth and the change of the unemployment rate into
-one time series object, and converting the
+one time series object, bundling the logarithms of consumption and household
+income into one time series object, and converting the
 DWD temperature file into a two-column time-series dataset. These files are
 not the original source files and should be cited together with their original
 sources.
@@ -132,6 +133,19 @@ R time series object (`ts`) from 1991Q2 to 2019Q4 with two columns:
 The Eurostat reuse policy described above applies; the growth rate, the
 difference and the selection of the sample are modifications of the source
 data.
+
+### German consumption and household income (bundled)
+
+`coint_cons_income.rds` is a derived dataset, built by `code/bundle_data.R`
+from `cons_clv.rds` and `income_real.rds`, which are documented above. It is a
+quarterly R time series object (`ts`) from 1999Q1 to 2019Q4 with two columns:
+
+- `cons`: 100 times the logarithm of real private consumption (`cons_clv`).
+- `income`: 100 times the logarithm of real household disposable income
+  (`income_real`).
+
+The Eurostat reuse policy described above applies; the logarithms and the
+selection of the sample are modifications of the source data.
 
 ### German annual temperature
 
